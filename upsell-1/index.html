@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Upsell 1 - 21 Dias com Nossa Senhora</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --azul:#1c2c4c;
+      --azul-2:#23365f;
+      --dourado:#daa72f;
+      --dourado-escuro:#c7941f;
+      --creme:#f7f4ed;
+      --texto:#24324a;
+      --verde:#4ade80;
+      --vermelho:#b42525;
+      --cinza:#6c7688;
+      --borda:#e6dfd2;
+      --sombra:0 18px 40px rgba(28,44,76,.12);
+      --radius:18px;
+    }
+
+    *{
+      box-sizing:border-box;
+      margin:0;
+      padding:0;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Inter', sans-serif;
+      background:var(--creme);
+      color:var(--texto);
+      line-height:1.6;
+    }
+
+    .topbar{
+      background:var(--vermelho);
+      color:#fff;
+      text-align:center;
+      font-size:14px;
+      font-weight:800;
+      letter-spacing:.3px;
+      padding:12px 16px;
+    }
+
+    .wrap{
+      width:min(100%, 920px);
+      margin:0 auto;
+      padding:0 20px;
+    }
+
+    .hero{
+      padding:36px 0 18px;
+    }
+
+    .hero-card{
+      background:#fff;
+      border:1px solid var(--borda);
+      border-radius:24px;
+      box-shadow:var(--sombra);
+      padding:34px 28px;
+      text-align:center;
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      padding:8px 14px;
+      border-radius:999px;
+      background:rgba(218,167,47,.12);
+      color:var(--azul);
+      font-size:13px;
+      font-weight:800;
+      margin-bottom:18px;
+    }
+
+    h1{
+      font-family:'Playfair Display', serif;
+      color:var(--azul);
+      font-size:clamp(2rem, 4vw, 3.2rem);
+      line-height:1.12;
+      margin-bottom:16px;
+    }
+
+    .subheadline{
+      font-size:clamp(1rem, 2vw, 1.15rem);
+      color:var(--texto);
+      max-width:760px;
+      margin:0 auto 22px;
+    }
+
+    .hero-text{
+      max-width:760px;
+      margin:0 auto;
+      font-size:1.02rem;
+      color:var(--texto);
+    }
+
+    .hero-text p + p{
+      margin-top:14px;
+    }
+
+    .section{
+      padding:18px 0;
+    }
+
+    .box{
+      background:#fff;
+      border:1px solid var(--borda);
+      border-radius:24px;
+      box-shadow:var(--sombra);
+      padding:30px 24px;
+    }
+
+    .section-title{
+      font-family:'Playfair Display', serif;
+      color:var(--azul);
+      font-size:clamp(1.55rem, 2.5vw, 2.2rem);
+      text-align:center;
+      margin-bottom:18px;
+    }
+
+    .benefits{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:14px;
+      margin-top:18px;
+    }
+
+    .benefit{
+      border:1px solid var(--borda);
+      background:#fffdf8;
+      border-radius:18px;
+      padding:16px 16px;
+      color:var(--azul);
+      font-weight:600;
+    }
+
+    .benefit span{
+      display:block;
+      font-size:15px;
+      color:var(--texto);
+      font-weight:500;
+      margin-top:6px;
+    }
+
+    .offer{
+      text-align:center;
+    }
+
+    .price-label{
+      color:var(--cinza);
+      font-size:15px;
+      margin-bottom:8px;
+    }
+
+    .old-price{
+      text-decoration:line-through;
+      opacity:.75;
+      margin-right:8px;
+    }
+
+    .price{
+      font-family:'Playfair Display', serif;
+      color:var(--azul);
+      font-size:clamp(2.3rem, 4vw, 3.3rem);
+      line-height:1;
+      margin:14px 0 10px;
+    }
+
+    .offer-note{
+      color:var(--texto);
+      font-size:15px;
+      max-width:600px;
+      margin:0 auto 22px;
+    }
+
+    .cta-area{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:14px;
+      margin-top:10px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      width:min(100%, 520px);
+      min-height:58px;
+      border-radius:14px;
+      text-decoration:none;
+      font-weight:800;
+      font-size:16px;
+      text-align:center;
+      padding:14px 22px;
+      transition:.25s ease;
+      cursor:pointer;
+      border:2px solid transparent;
+    }
+
+    .btn-yes{
+      background:var(--dourado);
+      color:var(--azul);
+      box-shadow:0 12px 25px rgba(218,167,47,.25);
+    }
+
+    .btn-yes:hover{
+      background:var(--dourado-escuro);
+      transform:translateY(-2px);
+    }
+
+    .btn-no{
+      background:transparent;
+      color:var(--cinza);
+      border-color:#d7d0c2;
+      font-weight:600;
+    }
+
+    .btn-no:hover{
+      background:#f4efe4;
+      color:var(--texto);
+    }
+
+    .security{
+      margin-top:10px;
+      color:var(--cinza);
+      font-size:13px;
+      text-align:center;
+    }
+
+    .footer-note{
+      text-align:center;
+      color:#8a8172;
+      font-size:13px;
+      padding:20px 0 34px;
+    }
+
+    .divider{
+      height:1px;
+      width:100%;
+      background:#e6dfd2;
+      margin:6px 0 0;
+    }
+
+    @media (max-width: 760px){
+      .hero{
+        padding-top:24px;
+      }
+
+      .hero-card,
+      .box{
+        padding:24px 18px;
+        border-radius:20px;
+      }
+
+      .benefits{
+        grid-template-columns:1fr;
+      }
+
+      .topbar{
+        font-size:13px;
+        line-height:1.45;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    ⚠️ ESPERE! ANTES DE FINALIZAR SEU ACESSO...
+  </div>
+
+  <main class="wrap">
+
+    <section class="hero">
+      <div class="hero-card">
+        <div class="eyebrow">🌹 Oferta especial disponível apenas nesta página</div>
+
+        <h1>Você já tentou rezar todos os dias…<br>mas acabou desistindo no meio do caminho?</h1>
+
+        <div class="hero-text">
+          <p>
+            Você não precisa começar de novo sozinho.
+          </p>
+          <p>
+            Com o <strong>Devocional 21 Dias com Nossa Senhora</strong>,
+            você terá um caminho guiado para rezar todos os dias,
+            com mais paz, constância e fé.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="box">
+        <h2 class="section-title">O que você vai receber</h2>
+
+        <div class="benefits">
+          <div class="benefit">
+            🙏 Reflexão diária
+            <span>Um conteúdo espiritual para tocar o coração e fortalecer sua caminhada.</span>
+          </div>
+
+          <div class="benefit">
+            📿 Oração completa
+            <span>Uma oração para cada dia, conectada com o tema do devocional.</span>
+          </div>
+
+          <div class="benefit">
+            ✍️ Espaço de entrega
+            <span>Um momento para confiar suas preocupações a Maria e a Deus.</span>
+          </div>
+
+          <div class="benefit">
+            📱 Tudo no celular
+            <span>Organizado de forma simples para você acompanhar com facilidade.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="box">
+        <h2 class="section-title">Mesmo que você nunca tenha conseguido manter constância…</h2>
+
+        <div class="hero-text" style="text-align:center;">
+          <p>
+            Este devocional foi pensado para ser <strong>leve, simples e prático</strong>.
+          </p>
+          <p>
+            Em poucos minutos por dia, você poderá criar um hábito de oração mais firme, entregar suas preocupações a Nossa Senhora e fortalecer sua fé em Deus.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="box offer">
+        <h2 class="section-title">Adicione agora ao seu acesso</h2>
+
+        <p class="price-label">
+          <span class="old-price">De R$19,90</span> por uma condição especial nesta página:
+        </p>
+
+        <div class="price">R$ 13,90</div>
+
+        <p class="offer-note">
+          Uma oferta única para você continuar sua caminhada espiritual com mais constância, paz e profundidade ao lado de Nossa Senhora.
+        </p>
+
+        <!-- HOTMART - Sales Funnel Widget -->
+<!--- sales funnel container --->
+<div id="hotmart-sales-funnel"></div>
+
+<!--- script load and setup --->
+<script src="https://checkout.hotmart.com/lib/hotmart-checkout-elements.js"></script>
+<script>
+checkoutElements.init('salesFunnel').mount('#hotmart-sales-funnel')
+</script>
+<!-- HOTMART - Sales Funnel Widget -->
+
+        <p class="security">
+          Seu acesso é liberado de forma imediata após a confirmação.
+        </p>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+    <div class="footer-note">
+      Caminho da Santidade — Oferta especial de upsell
+    </div>
+  </main>
+
+</body>
+</html>
